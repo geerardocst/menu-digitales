@@ -8,6 +8,9 @@
     name="description"
     content="Cartas digitales rápidas con código QR, panel autoadministrable y diseño personalizado para restaurantes y cafeterías en Chile."
   />
+  <!-- Favicon oficial (pon tu archivo favicon.png en la misma carpeta que index.html) -->
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,15 +32,14 @@
 
   <!-- HEADER -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
-    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
-      <a href="https://linajestudio.cl" target="_blank" rel="noreferrer" class="flex items-center gap-2.5">
-        <span class="w-8 h-8 bg-[#0A0A0A] text-white font-black italic flex items-center justify-center text-sm tracking-tighter">
-          L
-        </span>
-        <div class="leading-none">
-          <span class="font-black text-[#0A0A0A] tracking-tight uppercase block text-xs">Linaje</span>
-          <span class="font-bold text-[#0A0A0A] tracking-tight uppercase block text-[10px]">Studio</span>
-        </div>
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo oficial (pon tu archivo logo-linaje.png en la misma carpeta que index.html) -->
+      <a href="https://linajestudio.cl" target="_blank" rel="noreferrer" class="flex items-center">
+        <img
+          src="./logo-linaje.png"
+          alt="Linaje Studio"
+          class="h-8 sm:h-9 w-auto object-contain"
+        />
       </a>
 
       <nav class="flex items-center gap-5 sm:gap-7">
@@ -175,13 +177,13 @@
         </a>
       </div>
 
-      <!-- PLAN 2 (DESTACADO) -->
-      <div class="bg-white rounded-2xl border-2 border-[#0A0A0A] p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+      <!-- PLAN 2 (DESTACADO EN NEGRO + VERDE LIMA) -->
+      <div class="bg-[#0A0A0A] text-white rounded-2xl border-2 border-[#D4FF2B] p-7 sm:p-8 flex flex-col justify-between shadow-xl">
         <div>
           <span class="lime-bg inline-block px-3 py-1 rounded-full text-[#0A0A0A] text-[10px] font-extrabold uppercase tracking-widest mb-4">
             Más elegido · Marca Pro
           </span>
-          <h2 class="text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-[#0A0A0A]">
+          <h2 class="text-2xl sm:text-3xl font-black italic uppercase tracking-tight text-white">
             Plan Marca Pro
           </h2>
 
@@ -190,12 +192,12 @@
               Suscripción mensual
             </span>
             <div class="flex items-baseline gap-2">
-              <span class="text-4xl font-black text-[#0A0A0A] tracking-tight">$45.000</span>
-              <span class="text-xs text-neutral-500 font-medium">/ mes</span>
+              <span class="text-4xl font-black text-[#D4FF2B] tracking-tight">$45.000</span>
+              <span class="text-xs text-neutral-400 font-medium">/ mes</span>
             </div>
           </div>
 
-          <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed pb-6 border-b border-neutral-100">
+          <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed pb-6 border-b border-white/10">
             Tu carta con identidad propia, funciones interactivas y soporte continuo. Sin contratos de permanencia obligatoria.
           </p>
 
@@ -203,34 +205,34 @@
             <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block mb-4">
               Todo lo incluido:
             </span>
-            <ul class="space-y-3 text-xs sm:text-sm text-neutral-800">
+            <ul class="space-y-3 text-xs sm:text-sm text-neutral-100">
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Branding 100% personalizado</strong> (colores, logo y tipografía)</span>
+                <span><strong class="text-white">Branding 100% personalizado</strong> (colores, logo y tipografía)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Fotos optimizadas + videos cortos</strong> en platos destacados</span>
+                <span><strong class="text-white">Fotos optimizadas + videos cortos</strong> en platos destacados</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Valoración con estrellas ★</strong> interactiva en tiempo real</span>
+                <span><strong class="text-white">Valoración con estrellas ★</strong> interactiva en tiempo real</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Multi-idioma</strong> (Español, Inglés y Portugués)</span>
+                <span><strong class="text-white">Multi-idioma</strong> (Español, Inglés y Portugués)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span>Subdominio propio (<strong>tulocal.linajestudio.cl</strong>) o conexión a tu web (<strong>tulocal.cl/menu-digital</strong>)</span>
+                <span>Subdominio propio (<strong class="text-white">tulocal.linajestudio.cl</strong>) o conexión a tu web (<strong class="text-white">tulocal.cl/menu-digital</strong>)</span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Diseño de tótem de mesa con QR</strong> en PDF listo para imprenta <em class="text-neutral-500">(impresión física opcional aparte)</em></span>
+                <span><strong class="text-white">Diseño de tótem de mesa con QR</strong> en PDF listo para imprenta <em class="text-neutral-400">(impresión física opcional aparte)</em></span>
               </li>
               <li class="flex items-start gap-2.5">
                 <span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span>
-                <span><strong>Actualizaciones asistidas y soporte ilimitado</strong> por WhatsApp</span>
+                <span><strong class="text-white">Actualizaciones asistidas y soporte ilimitado</strong> por WhatsApp</span>
               </li>
             </ul>
           </div>
@@ -240,7 +242,7 @@
           href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20Marca%20Pro%20(%2445.000%2Fmes)%20para%20mi%20local."
           target="_blank"
           rel="noreferrer"
-          class="mt-8 w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#0A0A0A] text-white font-bold text-xs hover:bg-neutral-800 transition"
+          class="lime-bg lime-hover mt-8 w-full inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[#0A0A0A] font-extrabold text-xs uppercase tracking-wider transition"
         >
           Cotizar Plan Marca Pro →
         </a>
