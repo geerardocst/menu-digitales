@@ -114,6 +114,26 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Neumorfismo */
+    .card-depth {
+      background: linear-gradient(145deg, #ffffff, #f3f4f6);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 10px 10px 24px rgba(10, 10, 10, 0.08), -6px -6px 18px rgba(255, 255, 255, 0.95);
+      border-radius: 1.5rem;
+    }
+    .card-depth-dark {
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 36px rgba(10, 10, 10, 0.25);
+      border-radius: 1.5rem;
+    }
+    .pill-depth {
+      background: #F4F5F6;
+      border: 1px solid rgba(10, 10, 10, 0.08);
+      box-shadow: 3px 3px 8px rgba(10, 10, 10, 0.06), -2px -2px 6px rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+    }
   </style>
 </head>
 <body class="bg-white text-[#0A0A0A] antialiased">
@@ -296,7 +316,7 @@
       <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Es lo que haces para vender con ella</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <article class="scroll-reveal glass-light rounded-2xl p-6 sm:p-8">
+      <article class="scroll-reveal card-depth p-6 sm:p-8">
         <span class="lime-bg inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#0A0A0A]">A · Carta de papel o PDF</span>
         <h3 class="mt-5 text-lg sm:text-xl font-bold">Una carta estática</h3>
         <ul class="mt-4 space-y-3 text-sm text-neutral-600">
@@ -306,7 +326,7 @@
         </ul>
       </article>
       <article class="scroll-reveal glass-light rounded-2xl p-6 sm:p-8">
-        <span class="inline-block rounded-full border border-[#D4FF2B]/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest">B · Sistema completo y caro</span>
+        <span class="pill-depth inline-block px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-700">B · Sistema completo y caro</span>
         <h3 class="mt-5 text-lg sm:text-xl font-bold">Caja + inventario completo</h3>
         <ul class="mt-4 space-y-3 text-sm text-neutral-600">
           <li>• Equipos costosos y capacitación larga.</li>
@@ -363,18 +383,25 @@
       <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Cómo funciona</h2>
     </div>
     <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-      <article class="scroll-reveal glass-light rounded-2xl p-6 shadow-xl">
-        <span class="text-5xl font-black text-[#D4FF2B]">01</span>
+      <article class="scroll-reveal card-depth p-6">
+        <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">01</span>
         <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Nos mandas tu carta actual</p>
       </article>
-      <article class="scroll-reveal glass-dark rounded-2xl p-6 shadow-2xl text-white">
+      <article class="scroll-reveal card-depth-dark p-6 text-white">
         <span class="text-5xl font-black text-[#D4FF2B]">02</span>
         <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Configuramos tu Menú Inteligente con tu marca y QR</p>
       </article>
-      <article class="scroll-reveal glass-light rounded-2xl p-6 shadow-xl">
-        <span class="text-5xl font-black text-[#D4FF2B]">03</span>
+      <article class="scroll-reveal card-depth p-6">
+        <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">03</span>
         <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Tus clientes escanean y tú ves en vivo qué les gusta</p>
       </article>
+    </div>
+
+    <div class="relative mt-4 hidden h-5 items-center md:flex" aria-hidden="true">
+      <div class="absolute left-[16.666%] right-[16.666%] h-px bg-neutral-300"></div>
+      <span class="absolute left-[16.666%] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#0A0A0A]"></span>
+      <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D4FF2B] ring-2 ring-white"></span>
+      <span class="absolute right-[16.666%] h-2.5 w-2.5 translate-x-1/2 rounded-full bg-[#0A0A0A]"></span>
     </div>
   </section>
 
