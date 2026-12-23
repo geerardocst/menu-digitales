@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Zalando Sans Variable";
-  src: url("/fonts/ZalandoSans-Variable.woff2") format("woff2-variations");
+  font-family: "Zalando Sans";
+  src: url("/fonts/ZalandoSans-Variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Zalando Sans Variable", system-ui, sans-serif;
+  --font-sans: "Zalando Sans", system-ui, sans-serif;
 }
 
 html,
 body {
-  font-family: "Zalando Sans Variable", system-ui, sans-serif;
+  font-family: "Zalando Sans", system-ui, sans-serif;
 }
 
 @keyframes fadeUp {
