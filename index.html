@@ -24,6 +24,17 @@
   <link rel="icon" type="image/png" href="./favicon.png" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zalando Sans"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -31,7 +42,7 @@
     rel="stylesheet"
   />
   <style>
-    * { font-family: 'Zalando Sans', sans-serif; }
+    html, body, * { font-family: 'Zalando Sans', 'Inter', system-ui, sans-serif !important; }
     i, em { font-style: normal; }
 
     body {
@@ -133,6 +144,24 @@
       border: 1px solid rgba(10, 10, 10, 0.08);
       box-shadow: 3px 3px 8px rgba(10, 10, 10, 0.06), -2px -2px 6px rgba(255, 255, 255, 0.9);
       border-radius: 9999px;
+    }
+
+    .step-card {
+      transition: all 0.3s ease;
+    }
+    .step-card.step-active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #D4FF2B;
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(10, 10, 10, 0.22);
+    }
+    .step-number {
+      transition: color 0.3s ease, background 0.3s ease;
+    }
+    .step-card.step-active .step-number {
+      color: #D4FF2B;
+      background: transparent;
     }
   </style>
 </head>
@@ -377,31 +406,31 @@
   </section>
 
   <!-- CÓMO FUNCIONA -->
-  <section class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
+  <section id="como-funciona" class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
     <div class="text-center">
-      <p class="text-xs font-black uppercase tracking-widest text-neutral-500">Simple de activar</p>
-      <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Cómo funciona</h2>
+      <p class="text-xs sm:text-sm font-bold tracking-[0.2em] text-neutral-500">Simple de activar</p>
+      <h2 class="text-4xl sm:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] mt-2">Cómo funciona</h2>
     </div>
-    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
-      <article class="scroll-reveal card-depth p-6">
-        <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">01</span>
-        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Nos mandas tu carta actual</p>
+    <div id="steps-container" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article data-step="1" class="step-card scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">01</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Nos mandas tu carta actual</p>
       </article>
-      <article class="scroll-reveal card-depth-dark p-6 text-white">
-        <span class="text-5xl font-black text-[#D4FF2B]">02</span>
-        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Configuramos tu Menú Inteligente con tu marca y QR</p>
+      <article data-step="2" class="step-card step-active scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number text-5xl font-black text-[#D4FF2B]">02</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Configuramos tu Menú Inteligente con tu marca y QR</p>
       </article>
-      <article class="scroll-reveal card-depth p-6">
-        <span class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">03</span>
-        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Tus clientes escanean y tú ves en vivo qué les gusta</p>
+      <article data-step="3" class="step-card scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">03</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Tus clientes escanean y tú ves en vivo qué les gusta</p>
       </article>
     </div>
 
-    <div class="relative mt-4 hidden h-5 items-center md:flex" aria-hidden="true">
+    <div id="steps-progress" class="relative mt-4 hidden h-5 items-center md:flex" aria-hidden="true">
       <div class="absolute left-[16.666%] right-[16.666%] h-px bg-neutral-300"></div>
-      <span class="absolute left-[16.666%] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#0A0A0A]"></span>
-      <span class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D4FF2B] ring-2 ring-white"></span>
-      <span class="absolute right-[16.666%] h-2.5 w-2.5 translate-x-1/2 rounded-full bg-[#0A0A0A]"></span>
+      <span data-dot="1" class="absolute left-[16.666%] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#0A0A0A] transition-colors duration-300"></span>
+      <span data-dot="2" class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D4FF2B] ring-2 ring-white transition-colors duration-300"></span>
+      <span data-dot="3" class="absolute right-[16.666%] h-2.5 w-2.5 translate-x-1/2 rounded-full bg-[#0A0A0A] transition-colors duration-300"></span>
     </div>
   </section>
 
@@ -464,6 +493,26 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.scroll-reveal').forEach((element) => revealObserver.observe(element));
+
+    const stepCards = document.querySelectorAll('.step-card');
+    const stepDots = document.querySelectorAll('[data-dot]');
+
+    function activateStep(step) {
+      stepCards.forEach((card) => {
+        card.classList.toggle('step-active', card.dataset.step === String(step));
+      });
+      stepDots.forEach((dot) => {
+        const active = dot.dataset.dot === String(step);
+        dot.classList.toggle('bg-[#D4FF2B]', active);
+        dot.classList.toggle('bg-[#0A0A0A]', !active);
+      });
+    }
+
+    stepCards.forEach((card) => {
+      card.addEventListener('mouseenter', () => activateStep(card.dataset.step));
+    });
+
+    document.getElementById('steps-container')?.addEventListener('mouseleave', () => activateStep(2));
   </script>
 </body>
 </html>
