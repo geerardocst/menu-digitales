@@ -29,15 +29,15 @@ export default function Hero() {
           {/* COLUMNA IZQUIERDA: Copy y botones */}
           <div className="lg:col-span-6 z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
             <h1
-              className="uppercase text-[2.25rem] sm:text-5xl lg:text-[4.2rem] leading-[0.98] tracking-tight text-center lg:text-left text-[#0A0A0A]"
+              className="uppercase text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[0.98] tracking-tight text-center lg:text-left text-[#0A0A0A]"
             >
-              <span className="block font-black">CARTA 360°</span>
-              <span className="block mt-1 font-light text-[2rem] sm:text-[2.7rem] lg:text-[3.4rem]">PARA TU NEGOCIO.</span>
+              <span className="block whitespace-nowrap font-black">CARTA 360°</span>
+              <span className="block whitespace-nowrap mt-1 font-light text-[1.45rem] sm:text-[2.2rem] lg:text-[2.6rem]">PARA TU NEGOCIO.</span>
             </h1>
 
-            <h2 className="mt-4 text-[15px] sm:text-lg lg:text-[1.25rem] font-light leading-snug text-center lg:text-left max-w-xl text-[#0A0A0A]">
-              Diseño con tu marca, experiencia para tus<br className="hidden lg:block" />
-              clientes e información para vender más.
+            <h2 className="mt-4 text-[0.82rem] sm:text-base lg:text-[1.05rem] leading-snug text-center lg:text-left max-w-full lg:max-w-xl text-[#0A0A0A]">
+              Diseño con tu marca, experiencia para tus clientes<br />
+              e información para vender más.
             </h2>
 
             {/* Botones */}
