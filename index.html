@@ -163,6 +163,64 @@
       color: #D4FF2B;
       background: transparent;
     }
+
+    .benefit-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 2px solid #0A0A0A;
+      box-shadow: 4px 4px 0px rgba(10, 10, 10, 0.12);
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      cursor: default;
+    }
+    .benefit-pill .pill-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background: #D4FF2B;
+      color: #0A0A0A;
+      font-size: 0.95rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: background-color 0.28s ease, color 0.28s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .benefit-pill:hover {
+      background: #0A0A0A;
+      color: #D4FF2B;
+      border-color: #D4FF2B;
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 12px 24px rgba(10, 10, 10, 0.18);
+    }
+    .benefit-pill:hover .pill-check {
+      background: #D4FF2B;
+      color: #0A0A0A;
+      transform: rotate(12deg) scale(1.1);
+    }
+    .benefit-pill--dark {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #D4FF2B;
+    }
+    .benefit-pill--dark:hover {
+      background: #D4FF2B;
+      color: #0A0A0A;
+      border-color: #0A0A0A;
+    }
+    .benefit-pill--dark:hover .pill-check {
+      background: #0A0A0A;
+      color: #D4FF2B;
+    }
   </style>
 </head>
 <body class="bg-white text-[#0A0A0A] antialiased">
@@ -311,30 +369,13 @@
   </section>
 
   <!-- BENEFICIOS PLAN PRO -->
-  <section class="border-y border-neutral-200 bg-neutral-50">
-    <div class="max-w-6xl mx-auto px-5 py-6">
-      <div class="flex flex-wrap justify-center gap-2.5">
-        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Dashboard 30 días</span>
-        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Alertas de stock</span>
-        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Horarios pico</span>
-        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Sin permanencia</span>
-        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Listo en minutos</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRUST BAR -->
-  <section class="border-y border-neutral-200 bg-neutral-50">
-    <div class="max-w-6xl mx-auto px-5 py-7">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 text-center">
-        <div><strong class="block text-lg">Menos de $870 al día</strong><span class="text-xs text-neutral-500">Costo mensual simple</span></div>
-        <div><strong class="block text-lg">Listo en minutos</strong><span class="text-xs text-neutral-500">Sin equipos ni obras</span></div>
-        <div><strong class="block text-lg">Sin permanencia</strong><span class="text-xs text-neutral-500">Sin contratos amarrados</span></div>
-        <div><strong class="block text-lg">Rating ★ 4.9 / 5</strong><span class="text-xs text-neutral-500">Experiencia para tus clientes</span></div>
-      </div>
-      <p class="mt-6 text-center text-[11px] uppercase tracking-widest text-neutral-500">
-        Confianza simple · Restaurantes · Cafeterías · Ferias · Repartos · Varios locales
-      </p>
+  <section class="max-w-6xl mx-auto px-5 py-10 border-y border-neutral-200">
+    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+      <span class="benefit-pill"><span class="pill-check">✓</span><span>Dashboard 30 días</span></span>
+      <span class="benefit-pill benefit-pill--dark"><span class="pill-check">✓</span><span>Alertas de stock</span></span>
+      <span class="benefit-pill"><span class="pill-check">✓</span><span>Horarios pico</span></span>
+      <span class="benefit-pill benefit-pill--dark"><span class="pill-check">✓</span><span>Sin permanencia</span></span>
+      <span class="benefit-pill"><span class="pill-check">✓</span><span>Listo en minutos</span></span>
     </div>
   </section>
 
