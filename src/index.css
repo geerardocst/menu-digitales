@@ -2,10 +2,18 @@
 
 @theme {
   --font-sans: "Zalando Sans", system-ui, sans-serif;
+  --color-lime: #D4FF2B;
+  --color-lime-hover: #c2ef18;
+  --color-lime-soft: #F7FFE0;
+  --color-lime-pale: #F4FFCC;
+  --color-ink: #0A0A0A;
 }
 html, body {
   font-family: "Zalando Sans", system-ui, sans-serif;
 }
+
+.lime-bg { background-color: #D4FF2B; }
+.lime-hover:hover { background-color: #c2ef18; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
