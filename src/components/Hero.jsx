@@ -36,8 +36,7 @@ export default function Hero() {
             </h1>
 
             <h2 className="mt-4 text-[0.82rem] sm:text-base lg:text-[1.05rem] leading-snug text-center lg:text-left max-w-full lg:max-w-xl text-[#0A0A0A]">
-              Diseño con tu marca, experiencia para tus clientes<br />
-              e información para vender más.
+              Diseño con tu marca, experiencia para tus clientes e información para vender más.
             </h2>
 
             {/* Botones */}
