@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Zalando Sans", system-ui, sans-serif;
-  --color-lime: #D4FF2B;
-  --color-lime-hover: #c2ef18;
-  --color-lime-soft: #F7FFE0;
-  --color-lime-pale: #F4FFCC;
-  --color-ink: #0A0A0A;
-}
-html, body {
-  font-family: "Zalando Sans", system-ui, sans-serif;
+@font-face {
+  font-family: "Zalando Sans Variable";
+  src: url("/fonts/ZalandoSans-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-.lime-bg { background-color: #D4FF2B; }
-.lime-hover:hover { background-color: #c2ef18; }
+@theme {
+  --font-sans: "Zalando Sans Variable", system-ui, sans-serif;
+}
+
+html,
+body {
+  font-family: "Zalando Sans Variable", system-ui, sans-serif;
+}
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
