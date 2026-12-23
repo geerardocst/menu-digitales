@@ -34,7 +34,7 @@ export default function Planes() {
         </article>
 
         <article className="stagger-5 relative bg-[#0A0A0A] text-white rounded-2xl border-2 border-[#D4FF2B] p-6 sm:p-8 flex flex-col justify-between shadow-2xl md:scale-[1.04] z-10">
-          <span className="lime-bg absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[#0A0A0A] text-[10px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">★ Más elegido · Plan Pro</span>
+          <span className="bg-[#D4FF2B] absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[#0A0A0A] text-[10px] font-black uppercase tracking-widest shadow-sm border border-[#D4FF2B] whitespace-nowrap">★ Más elegido · Plan Pro</span>
           <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-2">Plan Pro</h2>
           <div className="mt-5 mb-4">
             <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block mb-1">Implementación (pago único)</span>
