@@ -29,7 +29,6 @@ export default function Hero() {
           {/* COLUMNA IZQUIERDA: Copy y botones */}
           <div className="lg:col-span-6 z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
             <h1
-              style={{ fontFamily: '"Zalando Sans Variable", sans-serif' }}
               className="uppercase text-[2.25rem] sm:text-5xl lg:text-[4.2rem] leading-[0.98] tracking-tight text-center lg:text-left text-[#0A0A0A]"
             >
               <span className="block font-black">CARTA 360°</span>
