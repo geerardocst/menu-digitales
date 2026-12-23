@@ -99,6 +99,61 @@
       transition: 0s;
     }
 
+    /* Botón Expanding Arrow */
+    .btn-expanding-arrow {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 9999px;
+      background: #D4FF2B;
+      color: #0A0A0A;
+      font-weight: 800;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border: 2px solid #D4FF2B;
+      transition: color 0.35s ease, border-color 0.35s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 0;
+    }
+    .btn-expanding-arrow::before {
+      content: "";
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: #0A0A0A;
+      transform: translateY(-50%) scale(0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), right 0.45s ease;
+      z-index: -1;
+    }
+    .btn-expanding-arrow:hover::before {
+      right: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .btn-expanding-arrow:hover {
+      color: #D4FF2B;
+      border-color: #0A0A0A;
+      transform: translateY(-2px);
+    }
+    .btn-expanding-arrow .arrow-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-expanding-arrow:hover .arrow-wrap {
+      transform: translateX(4px);
+    }
+
     /* Glassmorphism */
     .glass-light {
       background: rgba(255,255,255,0.75);
@@ -299,12 +354,18 @@
       </p>
       <div class="stagger-4 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
         <a
-          href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20mi%20men%C3%BA%20inteligente."
+          href="https://mytoli.linajestudio.cl/"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-liquid w-full max-w-[260px] sm:w-auto sm:min-w-[210px] text-center px-7 py-3.5 rounded-full lime-bg lime-hover text-[#0A0A0A] font-extrabold text-sm"
+          class="btn-expanding-arrow w-full max-w-[260px] sm:w-auto sm:min-w-[210px] text-center"
         >
-          Quiero mi menú
+          <span>Ver demo</span>
+          <span class="arrow-wrap" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </span>
         </a>
 
         <a
