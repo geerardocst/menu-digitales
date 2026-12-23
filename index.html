@@ -31,8 +31,10 @@
     rel="stylesheet"
   />
   <style>
+    * { font-family: 'Zalando Sans', sans-serif; }
+    i, em { font-style: normal; }
+
     body {
-      font-family: 'Zalando Sans', sans-serif;
       background-color: #FFFFFF;
       color: #0A0A0A;
     }
@@ -85,6 +87,33 @@
       transform: scale(1.6);
       transition: 0s;
     }
+
+    /* Glassmorphism */
+    .glass-light {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229,229,229,0.8);
+      box-shadow: 0 10px 30px rgba(10,10,10,0.08);
+    }
+    .glass-dark {
+      background: rgba(10,10,10,0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 24px 50px rgba(10,10,10,0.18);
+    }
+
+    /* Scroll reveal suave */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body class="bg-white text-[#0A0A0A] antialiased">
@@ -136,14 +165,14 @@
   </header>
 
   <!-- HERO -->
-  <section class="max-w-6xl mx-auto px-5 pt-12 sm:pt-16 pb-16">
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-12 sm:pt-14 sm:pb-16">
     <div class="text-center">
       <span class="stagger-1 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border-2 border-[#D4FF2B] text-[#0A0A0A] text-[9px] sm:text-xs font-extrabold uppercase tracking-wider sm:tracking-widest mb-6">
         LOCALES Y GASTRONOMÍA · SIN APPS NI DESCARGAS
       </span>
-      <h1 class="stagger-2 text-3xl sm:text-5xl uppercase tracking-tight text-[#0A0A0A] leading-[1.12] max-w-4xl mx-auto">
-        <span class="font-black block">Menús inteligentes para locales gastronómicos</span>
-        <span class="font-normal block mt-2 text-xl sm:text-3xl text-neutral-700">Mejora la experiencia y vende más.</span>
+      <h1 class="stagger-2 uppercase tracking-tight text-[#0A0A0A] leading-[1.12] max-w-4xl mx-auto">
+        <span class="font-black block text-3xl sm:text-5xl">Menús inteligentes para locales gastronómicos</span>
+        <span class="font-normal block mt-2 text-lg sm:text-2xl text-neutral-700">Mejora la experiencia y vende más.</span>
       </h1>
       <p class="stagger-3 mt-6 text-sm sm:text-base text-neutral-600 max-w-3xl mx-auto leading-relaxed">
         Presentamos Menús Inteligentes: la carta digital que mejora la experiencia de tus clientes y te entrega información clara para vender más y desperdiciar menos.
@@ -176,10 +205,10 @@
         </div>
         <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">BASE INCLUIDA:</span>
         <ul class="mt-4 space-y-3 text-xs sm:text-sm text-neutral-800">
-          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong>Hasta 40 productos</strong> en tu carta</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong>Hasta 40 productos</strong> in tu carta</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Plantilla estándar limpia y rápida, lista para usar</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Carga inicial de tu carta (editas precios y agotados tú mismo)</span></li>
-          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Panel admin básico protegido with contraseña</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Panel admin básico protegido con contraseña</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>URL bajo Linaje Studio: <strong>menu.linajestudio.cl/tulocal</strong></span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Código QR simple en PNG (listo para imprimir)</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Multi-idioma (Español, Inglés y Portugués)</span></li>
@@ -194,11 +223,19 @@
         </a>
       </article>
 
-      <article class="stagger-5 rounded-2xl border-2 border-[#D4FF2B] bg-[#0A0A0A] p-6 text-white">
-        <span class="lime-bg inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#0A0A0A]">Más elegido · Plan Pro</span>
-        <div class="mt-3 flex items-end gap-2">
-          <strong class="text-4xl tracking-tight text-[#D4FF2B]">$79.990</strong>
-          <span class="pb-1 text-xs text-neutral-300">implementación única</span>
+      <article class="stagger-5 relative bg-[#0A0A0A] text-white rounded-2xl border-2 border-[#D4FF2B] p-6 sm:p-8 flex flex-col justify-between shadow-2xl md:scale-[1.04] z-10">
+        <span class="lime-bg absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[#0A0A0A] text-[10px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">★ Más elegido · Plan Pro</span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-2">Plan Pro</h2>
+        <div class="mt-5 mb-4">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block mb-1">Implementación (pago único)</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black text-[#D4FF2B] tracking-tight">$79.990</span>
+            <span class="text-xs text-neutral-400 font-medium">/ única vez</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-neutral-300">Luego mantención: <strong class="text-white">$25.990 / mes</strong></span>
+            <span class="text-[11px] font-extrabold text-[#0A0A0A] inline-flex items-center lime-bg px-3 py-1 rounded-full">Menos de $870 al día</span>
+          </div>
         </div>
         <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">TODO LO INCLUIDO:</span>
         <ul class="mt-4 space-y-3 text-xs sm:text-sm text-neutral-100">
@@ -206,11 +243,11 @@
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Productos y categorías ilimitadas</strong> + fotos optimizadas y videos cortos</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Multi-idioma</strong> (Español, Inglés y Portugués)</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Dashboard Inteligente</strong> con estadísticas de los últimos 30 días</span></li>
-          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Interacciones en vivo:</strong> Favoritos (❤️), Estrellas (⭐) y más vistos</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Interacciones en vivo:</strong> Favoritos, Estrellas y más vistos</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Diseño de tótem de mesa con QR</strong> en PDF listo para imprenta <span class="text-neutral-400">(impresión física opcional aparte)</span></span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Actualizaciones asistidas y soporte ilimitado</strong> por WhatsApp</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Alertas de stock</strong>, horarios pico e informe mensual accionable</span></li>
           <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Subdominio propio (<strong class="text-white">tulocal.linajestudio.cl</strong>) o conexión a tu web</span></li>
-          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Diseño de tótem de mesa con QR</strong> en PDF listo para imprenta <em class="text-neutral-400">(impresión física opcional aparte)</em></span></li>
-          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Actualizaciones asistidas y soporte ilimitado</strong> por WhatsApp</span></li>
         </ul>
         <a
           href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20Pro%20(%2479.990%20implementaci%C3%B3n%20%2B%20%2425.990%2Fmes)%20para%20mi%20local."
@@ -221,6 +258,19 @@
           Cotizar Plan Pro →
         </a>
       </article>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS PLAN PRO -->
+  <section class="border-y border-neutral-200 bg-neutral-50">
+    <div class="max-w-6xl mx-auto px-5 py-6">
+      <div class="flex flex-wrap justify-center gap-2.5">
+        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Dashboard 30 días</span>
+        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Alertas de stock</span>
+        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Horarios pico</span>
+        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Sin permanencia</span>
+        <span class="rounded-full border border-[#D4FF2B]/40 bg-[#0A0A0A] px-4 py-2 text-xs font-bold text-white">Listo en minutos</span>
+      </div>
     </div>
   </section>
 
@@ -240,24 +290,24 @@
   </section>
 
   <!-- PROBLEMA -->
-  <section class="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+  <section class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
     <div class="mb-8 text-center">
       <p class="text-xs font-black uppercase tracking-widest text-neutral-500">El problema no es tu carta</p>
-      <h2 class="mt-2 text-3xl sm:text-5xl font-black uppercase tracking-tight">Es lo que haces para vender con ella</h2>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Es lo que haces para vender con ella</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <article class="rounded-2xl border border-neutral-200 p-6 sm:p-8">
+      <article class="scroll-reveal glass-light rounded-2xl p-6 sm:p-8">
         <span class="lime-bg inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#0A0A0A]">A · Carta de papel o PDF</span>
-        <h3 class="mt-5 text-xl font-black">Una carta estática</h3>
+        <h3 class="mt-5 text-lg sm:text-xl font-bold">Una carta estática</h3>
         <ul class="mt-4 space-y-3 text-sm text-neutral-600">
           <li>• Se desactualiza apenas cambia un precio o plato.</li>
           <li>• No sabes qué miran tus clientes.</li>
           <li>• Las reimpresiones y cambios vuelven a costar.</li>
         </ul>
       </article>
-      <article class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 sm:p-8">
-        <span class="inline-block rounded-full border border-neutral-300 px-3 py-1 text-[10px] font-black uppercase tracking-widest">B · Sistema completo y caro</span>
-        <h3 class="mt-5 text-xl font-black">Caja + inventario completo</h3>
+      <article class="scroll-reveal glass-light rounded-2xl p-6 sm:p-8">
+        <span class="inline-block rounded-full border border-[#D4FF2B]/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest">B · Sistema completo y caro</span>
+        <h3 class="mt-5 text-lg sm:text-xl font-bold">Caja + inventario completo</h3>
         <ul class="mt-4 space-y-3 text-sm text-neutral-600">
           <li>• Equipos costosos y capacitación larga.</li>
           <li>• Contratos que te mantienen amarrado.</li>
@@ -268,37 +318,37 @@
   </section>
 
   <!-- BENEFICIOS + TABLA COMPARATIVA -->
-  <section id="comparativa" class="bg-neutral-50 border-y border-neutral-200">
-    <div class="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+  <section id="comparativa" class="bg-white">
+    <div class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
       <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight">¿Por qué tu carta debería ser inteligente?</h2>
+        <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight">¿Por qué tu carta debería ser inteligente?</h2>
         <p class="mt-4 text-sm sm:text-base text-neutral-600">Tu carta actual es solo un papel (o un PDF). Esta te dice qué quiere tu cliente antes de que pida.</p>
       </div>
 
-      <div class="mt-10 overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+      <div class="scroll-reveal mt-8 overflow-hidden rounded-2xl bg-[#0A0A0A] text-white shadow-2xl border border-white/15">
         <div class="overflow-x-auto">
-          <table class="w-full min-w-[760px] text-left border-collapse text-xs sm:text-sm">
+          <table class="w-full min-w-[760px] text-left border-collapse text-xs sm:text-sm divide-y divide-white/15">
             <thead>
-              <tr class="bg-neutral-50 border-b border-neutral-200">
-                <th class="py-4 px-5 font-black text-[#0A0A0A]">Lo que te da</th>
-                <th class="py-4 px-5 font-bold text-neutral-600 text-center">Carta de papel o PDF</th>
-                <th class="py-4 px-5 font-bold text-neutral-600 text-center">Sistema completo y caro (caja + inventario)</th>
-                <th class="py-4 px-5 text-center"><span class="lime-bg px-3 py-1.5 rounded-full font-black text-[#0A0A0A]">Tu Menú Inteligente</span></th>
+              <tr class="divide-x divide-white/15">
+                <th class="py-4 px-5 font-black">Lo que te da</th>
+                <th class="py-4 px-5 font-bold text-neutral-300 text-center">Carta de papel o PDF</th>
+                <th class="py-4 px-5 font-bold text-neutral-300 text-center">Sistema completo y caro (caja + inventario)</th>
+                <th class="lime-bg py-4 px-5 text-center text-[#0A0A0A] font-black">Tu Menú Inteligente</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-neutral-100 text-neutral-700">
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Qué te dice</td><td class="py-3.5 px-5 text-center">Nada (es estática)</td><td class="py-3.5 px-5 text-center">Lo que ya vendiste (la caja)</td><td class="py-3.5 px-5 text-center font-bold text-[#0A0A0A] bg-[#D4FF2B]/10">Lo que el cliente miró, le gustó y no pidió</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Costo de entrada</td><td class="py-3.5 px-5 text-center">Bajo</td><td class="py-3.5 px-5 text-center">Muy alto (equipos + capacitación)</td><td class="py-3.5 px-5 text-center font-bold text-[#0A0A0A] bg-[#D4FF2B]/10">Pago único bajo, sin equipos</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Costo mensual</td><td class="py-3.5 px-5 text-center">Gratis (pero no vende)</td><td class="py-3.5 px-5 text-center">Alto y con contrato amarrado</td><td class="py-3.5 px-5 text-center font-bold text-[#0A0A0A] bg-[#D4FF2B]/10">Menos de $870 al día, sin permanencia</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Tienes que cambiar tu forma de trabajar</td><td class="py-3.5 px-5 text-center">No</td><td class="py-3.5 px-5 text-center">Sí (te obliga a migrar todo)</td><td class="py-3.5 px-5 text-center font-bold text-[#0A0A0A] bg-[#D4FF2B]/10">No. Funciona con lo que ya tienes</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Tiempo para tenerlo listo</td><td class="py-3.5 px-5 text-center">—</td><td class="py-3.5 px-5 text-center">Días o semanas</td><td class="py-3.5 px-5 text-center font-bold text-[#0A0A0A] bg-[#D4FF2B]/10">En minutos</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Saber qué plato le gusta más a la gente</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center">❌ No te lo dice</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Con likes y estrellas en tiempo real</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Saber a qué hora y día te miran la carta</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Hora y día pico exactos</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Aviso cuando se agota un plato</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center">⚠️ A veces, pero manual</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Alerta automática + historial</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Saber qué plato te hace perder plata (sobra o falta)</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center">⚠️ Solo mirando bodega</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Directo y fácil de entender</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Ideal para ferias o varios locales</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center">❌ Muy complicado</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Un solo panel para todos tus locales</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Tu marca y diseño</td><td class="py-3.5 px-5 text-center">Genérico</td><td class="py-3.5 px-5 text-center">Rígido</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ 100% tuyo</td></tr>
-              <tr><td class="py-3.5 px-5 font-semibold text-[#0A0A0A]">Lo que ven tus clientes</td><td class="py-3.5 px-5 text-center">Nada</td><td class="py-3.5 px-5 text-center">❌ No</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B] bg-[#D4FF2B]/10">✅ Estrellas y recomendados en la mesa</td></tr>
+            <tbody class="divide-y divide-white/15">
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Qué te dice</td><td class="py-3.5 px-5 text-center text-neutral-400">Nada (es estática)</td><td class="py-3.5 px-5 text-center text-neutral-300">Lo que ya vendiste (la caja)</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Lo que el cliente miró, le gustó y no pidió</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Costo de entrada</td><td class="py-3.5 px-5 text-center text-neutral-400">Bajo</td><td class="py-3.5 px-5 text-center text-neutral-300">Muy alto (equipos + capacitación)</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Pago único bajo, sin equipos</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Costo mensual</td><td class="py-3.5 px-5 text-center text-neutral-400">Gratis (pero no vende)</td><td class="py-3.5 px-5 text-center text-neutral-300">Alto y con contrato amarrado</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Menos de $870 al día, sin permanencia</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Tienes que cambiar tu forma de trabajar</td><td class="py-3.5 px-5 text-center text-neutral-400">No</td><td class="py-3.5 px-5 text-center text-neutral-300">Sí (te obliga a migrar todo)</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">No. Funciona con lo que ya tienes</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Tiempo para tenerlo listo</td><td class="py-3.5 px-5 text-center text-neutral-400">—</td><td class="py-3.5 px-5 text-center text-neutral-300">Días o semanas</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">En minutos</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Saber qué plato le gusta más a la gente</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center text-neutral-500">No te lo dice</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, con likes y estrellas en tiempo real</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Saber a qué hora y día te miran la carta</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, hora y día pico exactos</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Aviso cuando se agota un plato</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center text-neutral-300">A veces, pero manual</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, alerta automática + historial</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Saber qué plato te hace perder plata (sobra o falta)</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center text-neutral-300">Solo mirando bodega</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, directo y fácil de entender</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Ideal para ferias o varios locales</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center text-neutral-500">Muy complicado</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, un solo panel para todos tus locales</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Tu marca y diseño</td><td class="py-3.5 px-5 text-center text-neutral-300">Genérico</td><td class="py-3.5 px-5 text-center text-neutral-300">Rígido</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, 100% tuyo</td></tr>
+              <tr class="divide-x divide-white/15"><td class="py-3.5 px-5 font-semibold">Lo que ven tus clientes</td><td class="py-3.5 px-5 text-center text-neutral-500">Nada</td><td class="py-3.5 px-5 text-center text-neutral-500">No</td><td class="py-3.5 px-5 text-center font-bold text-[#D4FF2B]">Sí, estrellas y recomendados en la mesa</td></tr>
             </tbody>
           </table>
         </div>
@@ -307,30 +357,30 @@
   </section>
 
   <!-- CÓMO FUNCIONA -->
-  <section class="max-w-6xl mx-auto px-5 py-16 sm:py-20">
+  <section class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
     <div class="text-center">
       <p class="text-xs font-black uppercase tracking-widest text-neutral-500">Simple de activar</p>
-      <h2 class="mt-2 text-3xl sm:text-5xl font-black uppercase tracking-tight">Cómo funciona</h2>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Cómo funciona</h2>
     </div>
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
-      <article class="stagger-4 rounded-2xl border border-neutral-200 p-6">
-        <span class="lime-bg flex h-12 w-12 items-center justify-center rounded-full text-sm font-black">01</span>
-        <p class="mt-5 text-base font-bold leading-relaxed">Nos mandas tu carta actual</p>
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article class="scroll-reveal glass-light rounded-2xl p-6 shadow-xl">
+        <span class="text-5xl font-black text-[#D4FF2B]">01</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Nos mandas tu carta actual</p>
       </article>
-      <article class="stagger-4 rounded-2xl border border-neutral-200 p-6">
-        <span class="lime-bg flex h-12 w-12 items-center justify-center rounded-full text-sm font-black">02</span>
-        <p class="mt-5 text-base font-bold leading-relaxed">Configuramos tu Menú Inteligente con tu marca y QR</p>
+      <article class="scroll-reveal glass-dark rounded-2xl p-6 shadow-2xl text-white">
+        <span class="text-5xl font-black text-[#D4FF2B]">02</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Configuramos tu Menú Inteligente con tu marca y QR</p>
       </article>
-      <article class="stagger-4 rounded-2xl border border-neutral-200 p-6">
-        <span class="lime-bg flex h-12 w-12 items-center justify-center rounded-full text-sm font-black">03</span>
-        <p class="mt-5 text-base font-bold leading-relaxed">Tus clientes escanean y tú ves en vivo qué les gusta</p>
+      <article class="scroll-reveal glass-light rounded-2xl p-6 shadow-xl">
+        <span class="text-5xl font-black text-[#D4FF2B]">03</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-relaxed">Tus clientes escanean y tú ves en vivo qué les gusta</p>
       </article>
     </div>
   </section>
 
   <!-- OBJECIONES / FAQ -->
   <section class="bg-neutral-50 border-y border-neutral-200">
-    <div class="max-w-3xl mx-auto px-5 py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-5 py-12 sm:py-16">
       <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-center">Preguntas rápidas</h2>
       <div class="mt-8 space-y-3">
         <details class="rounded-2xl border border-neutral-200 bg-white p-5" open>
@@ -359,56 +409,34 @@
 
   <!-- CTA FINAL -->
   <section class="bg-[#0A0A0A] text-white">
-    <div class="max-w-4xl mx-auto px-5 py-16 sm:py-20 text-center">
+    <div class="max-w-4xl mx-auto px-5 py-12 sm:py-16 text-center">
       <p class="text-xs font-black uppercase tracking-widest text-[#D4FF2B]">Tu próximo paso</p>
       <h2 class="mt-3 text-3xl sm:text-5xl font-black uppercase leading-tight">Haz que tu carta venda con información real</h2>
-      <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">
-        Pago único bajo de entrada, menos de $870 al día, sin permanencia y sin cambiar tu operación.
-      </p>
-      <a
-        href="https://wa.me/56939566653"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-liquid lime-bg lime-hover mt-8 inline-flex items-center justify-center px-8 py-4 rounded-full text-[#0A0A0A] font-extrabold"
-      >
-        Quiero mi Menú Inteligente
-      </a>
+      <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">Pago único bajo de entrada, menos de $870 al día, sin permanencia y sin cambiar tu operación.</p>
+      <a href="https://wa.me/56939566653" target="_blank" rel="noopener noreferrer" class="btn-liquid lime-bg lime-hover mt-8 inline-flex items-center justify-center px-8 py-4 rounded-full text-[#0A0A0A] font-extrabold">Quiero mi Menú Inteligente</a>
     </div>
   </section>
 
-  <a
-    href="https://wa.me/56939566653"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="btn-liquid lime-bg lime-hover fixed bottom-5 right-5 z-40 hidden sm:inline-flex items-center justify-center px-6 py-3.5 rounded-full text-[#0A0A0A] text-sm font-black shadow-xl"
-  >
-    Hablar por WhatsApp
-  </a>
-
-  <div class="fixed bottom-0 left-0 right-0 z-40 border-t border-neutral-200 bg-white/95 p-3 backdrop-blur sm:hidden">
-    <a
-      href="https://wa.me/56939566653"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-liquid lime-bg lime-hover flex w-full items-center justify-center rounded-full px-6 py-3.5 text-[#0A0A0A] text-sm font-black"
-    >
-      Hablar por WhatsApp
-    </a>
-  </div>
+  <a href="https://wa.me/56939566653" target="_blank" rel="noopener noreferrer" class="btn-liquid lime-bg fixed bottom-20 sm:bottom-10 right-4 sm:right-6 z-40 inline-flex items-center justify-center px-5 sm:px-6 py-3.5 rounded-full text-[#0A0A0A] text-sm font-extrabold shadow-2xl">Hablar por WhatsApp</a>
 
   <!-- FOOTER -->
   <footer class="border-t border-neutral-200 bg-white py-8">
     <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
       <p>© 2026 <strong class="text-[#0A0A0A]">Linaje Studio</strong> · Menús Digitales para Gastronomía en Chile</p>
-      <a
-        href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Tengo%20una%20duda%20sobre%20los%20men%C3%BAs%20digitales."
-        target="_blank"
-        rel="noreferrer"
-        class="font-bold text-[#0A0A0A] hover:underline transition"
-      >
-        WhatsApp: +56 9 3956 6653
-      </a>
+      <a href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Tengo%20una%20duda%20sobre%20los%20men%C3%BAs%20digitales." target="_blank" rel="noreferrer" class="font-bold text-[#0A0A0A] hover:underline transition">WhatsApp: +56 9 3956 6653</a>
     </div>
   </footer>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          window.setTimeout(() => entry.target.classList.add('is-visible'), index * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-reveal').forEach((element) => revealObserver.observe(element));
+  </script>
 </body>
 </html>
