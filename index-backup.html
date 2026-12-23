@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Vista previa para WhatsApp y Redes Sociales (Open Graph) -->
+  <title>Linaje Studio — Menús Digitales para Restaurantes</title>
+  <meta name="description" content="Cartas digitales interactivas con QR, videos cortos y panel autoadministrable para tu restaurante o cafetería." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://menus.linajestudio.cl/" />
+  <meta property="og:title" content="Linaje Studio — Menús Digitales" />
+  <meta property="og:description" content="Cartas digitales interactivas con QR, fotos, videos cortos y panel de administración fácil de usar." />
+  <meta property="og:image" content="https://menus.linajestudio.cl/og-menus.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Compatibilidad con tarjeta grande en X/Twitter y WhatsApp -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Linaje Studio — Menús Digitales" />
+  <meta name="twitter:description" content="Cartas digitales interactivas con QR, fotos, videos cortos y panel de administración fácil de usar." />
+  <meta name="twitter:image" content="https://menus.linajestudio.cl/og-menus.jpg" />
+
+  <link rel="icon" type="image/png" href="./favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zalando Sans"', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    html, body, * { font-family: 'Zalando Sans', 'Inter', system-ui, sans-serif !important; }
+    i, em { font-style: normal; }
+
+    body {
+      background-color: #FFFFFF;
+      color: #0A0A0A;
+    }
+    .lime-bg { background-color: #D4FF2B; }
+    .lime-hover:hover { background-color: #c2ef18; }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+
+    /* Stagger al entrar */
+    .stagger-1 { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .stagger-2 { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+    .stagger-3 { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    .stagger-4 { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+    .stagger-5 { opacity: 0; animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards; }
+
+    /* Efecto Liquid al tocar botones */
+    .btn-liquid {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-liquid:active {
+      transform: scale(0.94);
+    }
+    .btn-liquid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.45) 0%, transparent 70%);
+      opacity: 0;
+      transform: scale(0.4);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .btn-liquid:active::after {
+      opacity: 1;
+      transform: scale(1.6);
+      transition: 0s;
+    }
+
+    /* Botón Expanding Arrow */
+    .btn-expanding-arrow {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 9999px;
+      background: #D4FF2B;
+      color: #0A0A0A;
+      font-weight: 800;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border: 2px solid #D4FF2B;
+      transition: color 0.35s ease, border-color 0.35s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 0;
+    }
+    .btn-expanding-arrow::before {
+      content: "";
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      background: #0A0A0A;
+      transform: translateY(-50%) scale(0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), right 0.45s ease;
+      z-index: -1;
+    }
+    .btn-expanding-arrow:hover::before {
+      right: 0;
+      width: 100%;
+      height: 100%;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .btn-expanding-arrow:hover {
+      color: #D4FF2B;
+      border-color: #0A0A0A;
+      transform: translateY(-2px);
+    }
+    .btn-expanding-arrow .arrow-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-expanding-arrow:hover .arrow-wrap {
+      transform: translateX(4px);
+    }
+
+    /* Glassmorphism */
+    .glass-light {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229,229,229,0.8);
+      box-shadow: 0 10px 30px rgba(10,10,10,0.08);
+    }
+    .glass-dark {
+      background: rgba(10,10,10,0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 24px 50px rgba(10,10,10,0.18);
+    }
+
+    /* Scroll reveal suave */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Neumorfismo */
+    .card-depth {
+      background: linear-gradient(145deg, #ffffff, #f3f4f6);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 10px 10px 24px rgba(10, 10, 10, 0.08), -6px -6px 18px rgba(255, 255, 255, 0.95);
+      border-radius: 1.5rem;
+    }
+    .card-depth-dark {
+      background: #0A0A0A;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 36px rgba(10, 10, 10, 0.25);
+      border-radius: 1.5rem;
+    }
+    .pill-depth {
+      background: #F4F5F6;
+      border: 1px solid rgba(10, 10, 10, 0.08);
+      box-shadow: 3px 3px 8px rgba(10, 10, 10, 0.06), -2px -2px 6px rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+    }
+
+    .step-card {
+      transition: all 0.3s ease;
+    }
+    .step-card.step-active {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #D4FF2B;
+      transform: translateY(-8px);
+      box-shadow: 0 24px 48px rgba(10, 10, 10, 0.22);
+    }
+    .step-number {
+      transition: color 0.3s ease, background 0.3s ease;
+    }
+    .step-card.step-active .step-number {
+      color: #D4FF2B;
+      background: transparent;
+    }
+
+    .benefit-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #0A0A0A;
+      border: 2px solid #0A0A0A;
+      box-shadow: 3px 3px 0px rgba(10, 10, 10, 0.1);
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      cursor: default;
+      z-index: 0;
+      transition: color 0.35s ease, border-color 0.35s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .benefit-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #0A0A0A;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .benefit-pill:hover::before {
+      transform: scaleX(1);
+    }
+    .benefit-pill:hover {
+      color: #D4FF2B;
+      border-color: #D4FF2B;
+      transform: translateY(-2px);
+    }
+    .benefit-pill .pill-check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background: #D4FF2B;
+      color: #0A0A0A;
+      font-size: 0.85rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .benefit-pill:hover .pill-check {
+      transform: scale(1.1);
+    }
+    .benefit-pill--dark {
+      background: #0A0A0A;
+      color: #FFFFFF;
+      border-color: #D4FF2B;
+    }
+    .benefit-pill--dark::before {
+      background: #D4FF2B;
+    }
+    .benefit-pill--dark:hover {
+      color: #0A0A0A;
+      border-color: #0A0A0A;
+    }
+    .benefit-pill--dark:hover .pill-check {
+      background: #0A0A0A;
+      color: #D4FF2B;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0A0A0A] antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="https://linajestudio.cl" target="_blank" rel="noreferrer" class="flex items-center">
+        <img
+          src="./logo-linaje.png"
+          alt="Linaje Studio"
+          class="h-8 sm:h-9 w-auto object-contain"
+        />
+      </a>
+
+      <nav class="flex items-center gap-5 sm:gap-7">
+        <a
+          href="https://mytoli.linajestudio.cl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-neutral-700 hover:text-black transition"
+        >
+          Ver demo
+        </a>
+        <a
+          href="#planes"
+          class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider text-neutral-700 hover:text-black transition"
+        >
+          Planes
+        </a>
+        <a
+          href="https://linajestudio.cl"
+          target="_blank"
+          rel="noreferrer"
+          class="hidden md:inline-block text-[11px] font-bold uppercase tracking-wider text-neutral-700 hover:text-black transition"
+        >
+          El Estudio
+        </a>
+        <a
+          href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20asesor%C3%ADa%20gratis%20para%20mi%20men%C3%BA%20digital."
+          target="_blank"
+          rel="noreferrer"
+          class="btn-liquid lime-bg lime-hover inline-flex items-center px-5 py-2.5 rounded-full text-[#0A0A0A] text-xs font-extrabold transition"
+        >
+          Asesoría gratis
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-5 pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="text-center">
+      <span class="stagger-1 inline-flex items-center justify-center whitespace-nowrap px-3 sm:px-5 py-1.5 sm:py-2 rounded-full border-2 border-[#D4FF2B] text-[#0A0A0A] text-[9px] sm:text-xs font-extrabold uppercase tracking-wider sm:tracking-widest mb-6">
+        LOCALES Y GASTRONOMÍA · SIN APPS NI DESCARGAS
+      </span>
+      <h1 class="stagger-2 uppercase tracking-tight text-[#0A0A0A] leading-[1.12] max-w-4xl mx-auto">
+        <span class="font-black block text-3xl sm:text-5xl">Menús inteligentes para locales gastronómicos</span>
+        <span class="font-normal block mt-2 text-lg sm:text-2xl text-neutral-700">Mejora la experiencia y vende más.</span>
+      </h1>
+      <p class="stagger-3 mt-6 text-sm sm:text-base text-neutral-600 max-w-3xl mx-auto leading-relaxed">
+        Presentamos Menús Inteligentes: la carta digital que mejora la experiencia de tus clientes y te entrega información clara para vender más y desperdiciar menos.
+      </p>
+      <div class="stagger-4 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+        <a
+          href="https://mytoli.linajestudio.cl/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-expanding-arrow w-full max-w-[260px] sm:w-auto sm:min-w-[210px] text-center"
+        >
+          <span>Ver demo</span>
+          <span class="arrow-wrap" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
+
+        <a
+          href="#planes"
+          class="btn-liquid w-full max-w-[260px] sm:w-auto sm:min-w-[210px] text-center px-7 py-3.5 rounded-full bg-white text-[#0A0A0A] border border-neutral-300 font-bold text-sm hover:border-[#0A0A0A] hover:bg-neutral-50"
+        >
+          Ver planes
+        </a>
+      </div>
+    </div>
+
+    <div id="planes" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="stagger-4 rounded-2xl border border-neutral-200 bg-white p-6">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Plan Básico</span>
+        <div class="mt-3 flex items-end gap-2">
+          <strong class="text-4xl tracking-tight">$25.990</strong>
+          <span class="pb-1 text-xs text-neutral-500">pago único</span>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-500">BASE INCLUIDA:</span>
+        <ul class="mt-4 space-y-3 text-xs sm:text-sm text-neutral-800">
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong>Hasta 40 productos</strong> in tu carta</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Plantilla estándar limpia y rápida, lista para usar</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Carga inicial de tu carta (editas precios y agotados tú mismo)</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Panel admin básico protegido con contraseña</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>URL bajo Linaje Studio: <strong>menu.linajestudio.cl/tulocal</strong></span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Código QR simple en PNG (listo para imprimir)</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Multi-idioma (Español, Inglés y Portugués)</span></li>
+        </ul>
+        <a
+          href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20B%C3%A1sico%20(%2425.990%20pago%20%C3%BAnico)%20para%20mi%20local."
+          target="_blank"
+          rel="noreferrer"
+          class="btn-liquid mt-5 w-full inline-flex justify-center px-5 py-3 rounded-full border border-neutral-300 text-sm font-bold"
+        >
+          Cotizar Plan Básico →
+        </a>
+      </article>
+
+      <article class="stagger-5 relative bg-[#0A0A0A] text-white rounded-2xl border-2 border-[#D4FF2B] p-6 sm:p-8 flex flex-col justify-between shadow-2xl md:scale-[1.04] z-10">
+        <span class="lime-bg absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[#0A0A0A] text-[10px] font-black uppercase tracking-widest shadow-sm whitespace-nowrap">★ Más elegido · Plan Pro</span>
+        <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white mt-2">Plan Pro</h2>
+        <div class="mt-5 mb-4">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block mb-1">Implementación (pago único)</span>
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black text-[#D4FF2B] tracking-tight">$79.990</span>
+            <span class="text-xs text-neutral-400 font-medium">/ única vez</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-neutral-300">Luego mantención: <strong class="text-white">$25.990 / mes</strong></span>
+            <span class="text-[11px] font-extrabold text-[#0A0A0A] inline-flex items-center lime-bg px-3 py-1 rounded-full">Menos de $870 al día</span>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">TODO LO INCLUIDO:</span>
+        <ul class="mt-4 space-y-3 text-xs sm:text-sm text-neutral-100">
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Branding 100% personalizado</strong> (colores, logo y tipografía)</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Productos y categorías ilimitadas</strong> + fotos optimizadas y videos cortos</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Multi-idioma</strong> (Español, Inglés y Portugués)</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Dashboard Inteligente</strong> con estadísticas de los últimos 30 días</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Interacciones en vivo:</strong> Favoritos, Estrellas y más vistos</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Diseño de tótem de mesa con QR</strong> en PDF listo para imprenta <span class="text-neutral-400">(impresión física opcional aparte)</span></span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Actualizaciones asistidas y soporte ilimitado</strong> por WhatsApp</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span><strong class="text-white">Alertas de stock</strong>, horarios pico e informe mensual accionable</span></li>
+          <li class="flex items-start gap-2.5"><span class="lime-bg w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-black text-[#0A0A0A] shrink-0 mt-0.5">✓</span><span>Subdominio propio (<strong class="text-white">tulocal.linajestudio.cl</strong>) o conexión a tu web</span></li>
+        </ul>
+        <a
+          href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20Pro%20(%2479.990%20implementaci%C3%B3n%20%2B%20%2425.990%2Fmes)%20para%20mi%20local."
+          target="_blank"
+          rel="noreferrer"
+          class="btn-liquid lime-bg lime-hover mt-5 w-full inline-flex justify-center px-5 py-3 rounded-full text-sm font-extrabold text-[#0A0A0A]"
+        >
+          Cotizar Plan Pro →
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS PLAN PRO -->
+  <section class="max-w-7xl mx-auto px-4 py-8 border-y border-neutral-200">
+    <div class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-3">
+      <span class="benefit-pill">
+        <span class="pill-check">✓</span>
+        <span>Dashboard 30 días</span>
+      </span>
+      <span class="benefit-pill benefit-pill--dark">
+        <span class="pill-check">✓</span>
+        <span>Alertas de stock</span>
+      </span>
+      <span class="benefit-pill">
+        <span class="pill-check">✓</span>
+        <span>Horarios pico</span>
+      </span>
+      <span class="benefit-pill benefit-pill--dark">
+        <span class="pill-check">✓</span>
+        <span>Sin permanencia</span>
+      </span>
+      <span class="benefit-pill">
+        <span class="pill-check">✓</span>
+        <span>Listo en minutos</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
+    <div class="mb-8 text-center">
+      <p class="text-xs font-black uppercase tracking-widest text-neutral-500">El problema no es tu carta</p>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black uppercase tracking-tight">Es lo que haces para vender con ella</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <article class="scroll-reveal card-depth p-6 sm:p-8">
+        <span class="lime-bg inline-block rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[#0A0A0A]">A · Carta de papel o PDF</span>
+        <h3 class="mt-5 text-lg sm:text-xl font-bold">Una carta estática</h3>
+        <ul class="mt-4 space-y-3 text-sm text-neutral-600">
+          <li>• Se desactualiza apenas cambia un precio o plato.</li>
+          <li>• No sabes qué miran tus clientes.</li>
+          <li>• Las reimpresiones y cambios vuelven a costar.</li>
+        </ul>
+      </article>
+      <article class="scroll-reveal glass-light rounded-2xl p-6 sm:p-8">
+        <span class="pill-depth inline-block px-3 py-1 text-[10px] font-black uppercase tracking-widest text-neutral-700">B · Sistema completo y caro</span>
+        <h3 class="mt-5 text-lg sm:text-xl font-bold">Caja + inventario completo</h3>
+        <ul class="mt-4 space-y-3 text-sm text-neutral-600">
+          <li>• Equipos costosos y capacitación larga.</li>
+          <li>• Contratos que te mantienen amarrado.</li>
+          <li>• Te obliga a cambiar cómo ya trabajas.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS + TABLA COMPARATIVA -->
+  <section id="comparativa" class="max-w-5xl mx-auto px-5 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-neutral-500 mb-2">Comparativa rápida</span>
+      <h2 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-[#0A0A0A]">¿Por qué tu carta debería ser inteligente?</h2>
+      <p class="mt-3 text-sm sm:text-base text-neutral-600">Tu carta actual es solo papel o un PDF. Esta te dice qué quiere tu cliente antes de que pida.</p>
+    </div>
+
+    <!-- VERSIÓN ESCRITORIO -->
+    <div class="hidden md:block bg-white border border-neutral-200 rounded-3xl shadow-lg overflow-hidden">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-neutral-200 bg-neutral-50">
+            <th class="py-5 px-6 text-xs font-bold uppercase tracking-wider text-neutral-500 w-[40%]">Lo que te da</th>
+            <th class="py-5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-500 text-center">Papel o PDF</th>
+            <th class="py-5 px-4 text-xs font-bold uppercase tracking-wider text-neutral-500 text-center">Sistema caro (POS)</th>
+            <th class="py-5 px-4 text-center bg-[#F4FFCC]"><span class="inline-block bg-[#D4FF2B] text-[#0A0A0A] text-xs font-black uppercase tracking-wider px-3.5 py-1.5 rounded-full">Tu Menú Inteligente</span></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-200 text-sm text-[#0A0A0A]">
+          <tr>
+            <td class="py-4 px-6 font-semibold">Te dice qué miró y qué le gustó antes de pedir</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Favoritos y estrellas en tiempo real</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Hora y día pico exactos de tu local</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Alerta automática cuando se agota un plato</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center text-xs font-semibold text-neutral-500">Manual</td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Detecta qué plato te hace perder plata</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center text-xs font-semibold text-neutral-500">Solo bodega</td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Funciona sin comprar equipos ni cambiar tu operación</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg></span></td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+          <tr>
+            <td class="py-4 px-6 font-semibold">Costo bajo y sin contrato amarrado</td>
+            <td class="py-4 px-4 text-center text-xs font-semibold text-neutral-500">Reimpresiones</td>
+            <td class="py-4 px-4 text-center"><span class="inline-flex w-6 h-6 rounded-full bg-neutral-200 text-neutral-500 items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg></span></td>
+            <td class="py-4 px-4 text-center bg-[#F7FFE0]"><span class="inline-flex w-6 h-6 rounded-full bg-[#0A0A0A] text-white items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- VERSIÓN MÓVIL -->
+    <div class="md:hidden space-y-3">
+      <div class="bg-[#F4FFCC] border border-[#D4FF2B] rounded-2xl p-4 flex items-center justify-between">
+        <span class="font-black text-sm uppercase tracking-wide text-[#0A0A0A]">Tu Menú Inteligente</span>
+        <span class="bg-[#D4FF2B] text-[#0A0A0A] text-[10px] font-black uppercase px-2.5 py-1 rounded-full">vs. Papel / POS</span>
+      </div>
+      <div class="bg-white border border-neutral-200 rounded-2xl p-4 space-y-3 divide-y divide-neutral-100 text-sm">
+        <div class="flex items-start gap-3 pt-1"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Te dice qué miró y qué le gustó antes de pedir</p><p class="text-xs text-neutral-500 mt-0.5">Papel / POS: No incluido</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Favoritos y estrellas en tiempo real</p><p class="text-xs text-neutral-500 mt-0.5">Papel / POS: No incluido</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Hora y día pico exactos de tu local</p><p class="text-xs text-neutral-500 mt-0.5">Papel / POS: No incluido</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Alerta automática cuando se agota un plato</p><p class="text-xs text-neutral-500 mt-0.5">Papel: No · POS: Manual</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Detecta qué plato te hace perder plata</p><p class="text-xs text-neutral-500 mt-0.5">Papel: No · POS: Solo bodega</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Sin comprar equipos ni cambiar tu operación</p><p class="text-xs text-neutral-500 mt-0.5">POS: Te obliga a migrar todo</p></div></div>
+        <div class="flex items-start gap-3 pt-3"><span class="inline-flex w-5 h-5 mt-0.5 rounded-full bg-[#0A0A0A] text-white items-center justify-center shrink-0"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span><div><p class="font-bold text-[#0A0A0A]">Costo bajo y sin contrato amarrado</p><p class="text-xs text-neutral-500 mt-0.5">Papel: Reimpresiones · POS: Contrato</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" class="max-w-6xl mx-auto px-5 py-12 sm:py-16">
+    <div class="text-center">
+      <p class="text-xs sm:text-sm font-bold tracking-[0.2em] text-neutral-500">Simple de activar</p>
+      <h2 class="text-4xl sm:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] mt-2">Cómo funciona</h2>
+    </div>
+    <div id="steps-container" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <article data-step="1" class="step-card scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">01</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Nos mandas tu carta actual</p>
+      </article>
+      <article data-step="2" class="step-card step-active scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number text-5xl font-black text-[#D4FF2B]">02</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Configuramos tu Menú Inteligente con tu marca y QR</p>
+      </article>
+      <article data-step="3" class="step-card scroll-reveal border border-neutral-300 bg-white rounded-3xl p-8 transition-all duration-300 cursor-pointer hover:-translate-y-2 hover:bg-[#0A0A0A] hover:text-white hover:border-[#D4FF2B] hover:shadow-2xl">
+        <span class="step-number inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-[#D4FF2B] text-[#0A0A0A] font-black text-2xl">03</span>
+        <p class="mt-4 text-lg sm:text-xl font-bold leading-snug">Tus clientes escanean y tú ves en vivo qué les gusta</p>
+      </article>
+    </div>
+
+    <div id="steps-progress" class="relative mt-4 hidden h-5 items-center md:flex" aria-hidden="true">
+      <div class="absolute left-[16.666%] right-[16.666%] h-px bg-neutral-300"></div>
+      <span data-dot="1" class="absolute left-[16.666%] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#0A0A0A] transition-colors duration-300"></span>
+      <span data-dot="2" class="absolute left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[#D4FF2B] ring-2 ring-white transition-colors duration-300"></span>
+      <span data-dot="3" class="absolute right-[16.666%] h-2.5 w-2.5 translate-x-1/2 rounded-full bg-[#0A0A0A] transition-colors duration-300"></span>
+    </div>
+  </section>
+
+  <!-- OBJECIONES / FAQ -->
+  <section class="bg-neutral-50 border-y border-neutral-200">
+    <div class="max-w-3xl mx-auto px-5 py-12 sm:py-16">
+      <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-center">Preguntas rápidas</h2>
+      <div class="mt-8 space-y-3">
+        <details class="rounded-2xl border border-neutral-200 bg-white p-5" open>
+          <summary class="cursor-pointer font-bold text-sm">¿Cuánto tarda en estar listo?</summary>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">En minutos. Solo necesitamos tu carta actual y decidimos juntos cómo debe verse tu marca.</p>
+        </details>
+        <details class="rounded-2xl border border-neutral-200 bg-white p-5">
+          <summary class="cursor-pointer font-bold text-sm">¿Hay contratos o permanencia?</summary>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">No hay permanencia ni contratos amarrados. Puedes activar el servicio con tranquilidad.</p>
+        </details>
+        <details class="rounded-2xl border border-neutral-200 bg-white p-5">
+          <summary class="cursor-pointer font-bold text-sm">¿Tengo que comprar equipos o cambiar mi forma de trabajar?</summary>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">No. Funciona con tu operación actual y no necesitas cambiar cajas, equipos ni procesos.</p>
+        </details>
+        <details class="rounded-2xl border border-neutral-200 bg-white p-5">
+          <summary class="cursor-pointer font-bold text-sm">¿Por qué dicen menos de $870 al día?</summary>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">Porque el Plan Pro tiene una mantención mensual de $25.990, equivalente a menos de $870 por día.</p>
+        </details>
+        <details class="rounded-2xl border border-neutral-200 bg-white p-5">
+          <summary class="cursor-pointer font-bold text-sm">¿Puedo editar mis precios con seguridad?</summary>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600">Sí. Solo tú puedes editar tus precios, fotos y platos agotados desde tu panel privado. Tus clientes solo ven la carta.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="bg-[#0A0A0A] text-white">
+    <div class="max-w-4xl mx-auto px-5 py-12 sm:py-16 text-center">
+      <p class="text-xs font-black uppercase tracking-widest text-[#D4FF2B]">Tu próximo paso</p>
+      <h2 class="mt-3 text-3xl sm:text-5xl font-black uppercase leading-tight">Haz que tu carta venda con información real</h2>
+      <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-neutral-300">Pago único bajo de entrada, menos de $870 al día, sin permanencia y sin cambiar tu operación.</p>
+      <a href="https://wa.me/56939566653" target="_blank" rel="noopener noreferrer" class="btn-liquid lime-bg lime-hover mt-8 inline-flex items-center justify-center px-8 py-4 rounded-full text-[#0A0A0A] font-extrabold">Quiero mi Menú Inteligente</a>
+    </div>
+  </section>
+
+  <a href="https://wa.me/56939566653" target="_blank" rel="noopener noreferrer" class="btn-liquid lime-bg fixed bottom-20 sm:bottom-10 right-4 sm:right-6 z-40 inline-flex items-center justify-center px-5 sm:px-6 py-3.5 rounded-full text-[#0A0A0A] text-sm font-extrabold shadow-2xl">Hablar por WhatsApp</a>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-neutral-200 bg-white py-8">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <p>© 2026 <strong class="text-[#0A0A0A]">Linaje Studio</strong> · Menús Digitales para Gastronomía en Chile</p>
+      <a href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Tengo%20una%20duda%20sobre%20los%20men%C3%BAs%20digitales." target="_blank" rel="noreferrer" class="font-bold text-[#0A0A0A] hover:underline transition">WhatsApp: +56 9 3956 6653</a>
+    </div>
+  </footer>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          window.setTimeout(() => entry.target.classList.add('is-visible'), index * 80);
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-reveal').forEach((element) => revealObserver.observe(element));
+
+    const stepCards = document.querySelectorAll('.step-card');
+    const stepDots = document.querySelectorAll('[data-dot]');
+
+    function activateStep(step) {
+      stepCards.forEach((card) => {
+        card.classList.toggle('step-active', card.dataset.step === String(step));
+      });
+      stepDots.forEach((dot) => {
+        const active = dot.dataset.dot === String(step);
+        dot.classList.toggle('bg-[#D4FF2B]', active);
+        dot.classList.toggle('bg-[#0A0A0A]', !active);
+      });
+    }
+
+    stepCards.forEach((card) => {
+      card.addEventListener('mouseenter', () => activateStep(card.dataset.step));
+    });
+
+    document.getElementById('steps-container')?.addEventListener('mouseleave', () => activateStep(2));
+  </script>
+</body>
+</html>
