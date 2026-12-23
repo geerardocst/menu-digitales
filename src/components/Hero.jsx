@@ -28,24 +28,18 @@ export default function Hero() {
           
           {/* COLUMNA IZQUIERDA: Copy y botones */}
           <div className="lg:col-span-6 z-10 text-center lg:text-left flex flex-col items-center lg:items-start">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full bg-[#0A0A0A] text-[#D4FF2B] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-5">
-              Menús Inteligentes · Linaje Studio
-            </span>
-
-            <h1 className="uppercase text-[2.25rem] sm:text-5xl lg:text-[3.5rem] leading-[1.03] tracking-tight text-center lg:text-left font-black text-[#0A0A0A]">
-              CARTA 360°
-              <br />
-              <span className="font-black">PARA TU NEGOCIO.</span>
+            <h1 className="uppercase text-[2.25rem] sm:text-5xl lg:text-[4.2rem] leading-[0.98] tracking-tight text-center lg:text-left text-[#0A0A0A]">
+              <span className="block font-black">CARTA 360°</span>
+              <span className="block mt-1 font-light text-[2rem] sm:text-[2.7rem] lg:text-[3.4rem]">PARA TU NEGOCIO.</span>
             </h1>
 
-            <h2 className="mt-4 text-[15px] sm:text-lg lg:text-xl font-light leading-snug text-center lg:text-left max-w-[30ch] sm:max-w-md text-[#0A0A0A]/85">
-              Diseño con tu marca,<br />
-              experiencia para tus clientes<br />
-              e información para vender más.
+            <h2 className="mt-4 text-[15px] sm:text-lg lg:text-[1.25rem] font-light leading-snug text-center lg:text-left max-w-xl text-[#0A0A0A]">
+              Diseño con tu marca, experiencia para tus<br className="hidden lg:block" />
+              clientes e información para vender más.
             </h2>
 
             {/* Botones */}
-            <div className="mt-6 mb-4 lg:mb-0 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 relative z-30">
+            <div className="mt-7 w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 relative z-30">
               <a
                 href="https://mytoli.linajestudio.cl/"
                 target="_blank"
@@ -118,6 +112,11 @@ export default function Hero() {
 
           </div>
         </div>
+      </div>
+
+      <div className="mt-5 flex items-center justify-center gap-2">
+        <span className="text-xs font-medium text-[#0A0A0A]">by</span>
+        <img src="/logo-linaje.png" alt="Linaje Studio" className="h-5 sm:h-6 w-auto object-contain" />
       </div>
     </section>
   );

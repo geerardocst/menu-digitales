@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-html, body, * { font-family: 'Zalando Sans', 'Inter', system-ui, sans-serif !important; }
+html, body { font-family: 'Zalando Sans', sans-serif; }
 i, em { font-style: normal; }
 body { background-color: #FFFFFF; color: #0A0A0A; }
 .lime-bg { background-color: #D4FF2B; }
