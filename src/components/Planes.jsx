@@ -11,6 +11,7 @@ export default function Planes() {
     'Multi-idioma (Español, Inglés y Portugués)',
   ];
   const pro = [
+    <><strong className="text-white">1° mes de mantención gratis</strong> <span className="text-neutral-400">(luego $25.990/mes)</span></>,
     <><strong className="text-white">Branding 100% personalizado</strong> (colores, logo y tipografía)</>,
     <><strong className="text-white">Productos y categorías ilimitadas</strong> + fotos optimizadas y videos cortos</>,
     <><strong className="text-white">Multi-idioma</strong> (Español, Inglés y Portugués)</>,
@@ -39,11 +40,17 @@ export default function Planes() {
           <div className="mt-5 mb-4">
             <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 block mb-1">Implementación (pago único)</span>
             <div className="flex items-baseline gap-2"><span className="text-5xl font-black text-[#D4FF2B] tracking-tight">$79.990</span><span className="text-xs text-neutral-400 font-medium">/ única vez</span></div>
-            <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-neutral-300">Luego mantención: <strong className="text-white">$25.990 / mes</strong></span><span className="text-[11px] font-extrabold text-[#0A0A0A] inline-flex items-center lime-bg px-3 py-1 rounded-full">Menos de $870 al día</span></div>
+            <div className="mt-3 pt-3 border-t border-white/10 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#D4FF2B]">Lanzamiento: 1° mes de mantención gratis</span>
+                <span className="text-[11px] font-extrabold text-[#0A0A0A] inline-flex items-center lime-bg px-3 py-1 rounded-full">Menos de $870 al día</span>
+              </div>
+              <p className="text-xs text-neutral-300">Desde el 2° mes: <strong className="text-white">$25.990 / mes</strong></p>
+            </div>
           </div>
           <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-400">TODO LO INCLUIDO:</span>
           <ul className="mt-4 space-y-3 text-xs sm:text-sm text-neutral-100">{pro.map((item, i) => <li key={i} className="flex items-start gap-2.5"><Check /><span>{item}</span></li>)}</ul>
-          <a href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20Pro%20(%2479.990%20implementaci%C3%B3n%20%2B%20%2425.990%2Fmes)%20para%20mi%20local." target="_blank" rel="noreferrer" className="btn-liquid lime-bg lime-hover mt-5 w-full inline-flex justify-center px-5 py-3 rounded-full text-sm font-extrabold text-[#0A0A0A]">Cotizar Plan Pro →</a>
+          <a href="https://wa.me/56939566653?text=Hola%20Linaje%20Studio!%20Quiero%20cotizar%20el%20Plan%20Pro%20(%2479.990%20implementaci%C3%B3n%20%2B%201%C2%B0%20mes%20de%20mantenci%C3%B3n%20gratis%2C%20luego%20%2425.990%2Fmes)%20para%20mi%20local." target="_blank" rel="noreferrer" className="btn-liquid lime-bg lime-hover mt-5 w-full inline-flex justify-center px-5 py-3 rounded-full text-sm font-extrabold text-[#0A0A0A]">Cotizar Plan Pro →</a>
         </article>
       </div>
     </section>
